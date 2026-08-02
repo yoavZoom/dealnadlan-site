@@ -326,9 +326,9 @@
         </div>
       </div>
 
-      <!-- Hero card / deal package preview -->
+      <!-- Hero card / embedded signup form, so the ask is visible without a click, not just a modal trigger -->
       <div class="lg:col-span-5 reveal">
-        <div class="relative max-w-md mx-auto lg:mx-0 lg:mr-auto">
+        <div class="relative max-w-md mx-auto lg:mx-0 lg:mr-auto" x-data>
           <!-- Floating sub-card behind -->
           <div class="absolute -inset-4 bg-gradient-to-tr from-orange-500/20 to-transparent rounded-3xl blur-2xl"></div>
 
@@ -336,82 +336,49 @@
             <!-- Header strip -->
             <div class="bg-orange-500/10 border-b border-orange-500/20 px-6 py-5 flex items-center justify-between">
               <div>
-                <div class="text-[10px] text-orange-400 uppercase tracking-[0.18em] font-semibold">תיק עסקה</div>
-                <div class="font-display font-bold text-white text-xl mt-0.5">מה מגיע עם כל הזדמנות</div>
+                <div class="text-[10px] text-orange-400 uppercase tracking-[0.18em] font-semibold">מועדון המשקיעים</div>
+                <div class="font-display font-bold text-white text-xl mt-0.5">הצטרפות ב-30 שניות</div>
               </div>
               <div
                 class="w-11 h-11 rounded-lg bg-orange-500/15 border border-orange-500/30 flex items-center justify-center">
                 <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" stroke-width="2"
                   viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    d="M18 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM3 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 019.374 21c-2.331 0-4.512-.645-6.374-1.766z" />
                 </svg>
               </div>
             </div>
 
-            <!-- Checklist -->
-            <ul class="p-6 space-y-4">
-              <li class="flex items-start gap-3 text-white/85 text-sm">
-                <span
-                  class="mt-0.5 w-5 h-5 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center flex-shrink-0">
-                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </span>
-                <span>שמאות עצמאית + השוואות שוק עדכניות</span>
-              </li>
-              <li class="flex items-start gap-3 text-white/85 text-sm">
-                <span
-                  class="mt-0.5 w-5 h-5 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center flex-shrink-0">
-                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </span>
-                <span>נסח טאבו, סטטוס משפטי, היסטוריית רישומים</span>
-              </li>
-              <li class="flex items-start gap-3 text-white/85 text-sm">
-                <span
-                  class="mt-0.5 w-5 h-5 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center flex-shrink-0">
-                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </span>
-                <span>בדיקה הנדסית + מצב פיזי מתועד</span>
-              </li>
-              <li class="flex items-start gap-3 text-white/85 text-sm">
-                <span
-                  class="mt-0.5 w-5 h-5 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center flex-shrink-0">
-                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </span>
-                <span>ניתוח תשואה ותרחישי יציאה</span>
-              </li>
-              <li class="flex items-start gap-3 text-white/85 text-sm">
-                <span
-                  class="mt-0.5 w-5 h-5 rounded-full bg-orange-500/20 text-orange-300 flex items-center justify-center flex-shrink-0">
-                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </span>
-                <span>סיור בנכס בתיאום, לפני סגירה</span>
-              </li>
-            </ul>
+            <!-- Embedded step-1 form: posts the same lead as the modal, then opens
+                 the modal at step 2 to continue with preferences. -->
+            <form class="p-6" id="hero-signup-form" name="hero-signup" method="POST"
+              @submit.prevent="$store.modal.submitStep1($event)">
+              <p class="hidden"><label>אל תמלאו: <input name="bot-field" /></label></p>
 
-            <!-- Footer strip -->
-            <div class="px-6 pb-6 pt-4 border-t border-white/10 flex items-center justify-between">
-              <div class="flex items-center gap-2 text-xs">
-                <span class="w-2 h-2 bg-orange-300 rounded-full animate-pulse"></span>
-                <span class="text-white/70">חברות חינמית · אפשר לצאת בכל רגע</span>
+              <div class="space-y-px p-2 bg-white/5 border border-white/10 rounded-2xl backdrop-blur">
+                <input type="text" name="name" required placeholder="שם מלא" autocomplete="name"
+                  class="w-full bg-transparent text-white placeholder-white/40 px-5 py-3 outline-none text-base border-b border-white/5" />
+                <input type="email" name="email" required placeholder="אימייל" dir="ltr" autocomplete="email"
+                  class="w-full bg-transparent text-white placeholder-white/40 px-5 py-3 outline-none text-base border-b border-white/5" />
+                <input type="tel" name="phone" required placeholder="טלפון" dir="ltr" autocomplete="tel"
+                  class="w-full bg-transparent text-white placeholder-white/40 px-5 py-3 outline-none text-base" />
               </div>
-              <a href="#signup"
-                class="text-sm font-semibold text-orange-400 hover:text-orange-300 flex items-center gap-1">
-                הצטרפו
-                <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5"
-                  viewBox="0 0 24 24">
+
+              <button type="submit" :disabled="$store.modal.loading"
+                class="mt-4 w-full bg-orange-500 hover:bg-orange-400 text-white font-bold px-7 py-4 rounded-xl transition shadow-glow disabled:opacity-60 flex items-center justify-center gap-2">
+                <span x-show="!$store.modal.loading">הצטרפו למועדון</span>
+                <span x-show="$store.modal.loading" style="display:none">שולח...</span>
+                <svg x-show="!$store.modal.loading" class="w-5 h-5 rotate-180" fill="none" stroke="currentColor"
+                  stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7-7 7M21 12H3" />
                 </svg>
-              </a>
+              </button>
+            </form>
+
+            <!-- Footer strip -->
+            <div class="px-6 pb-6 pt-2 flex items-center gap-2 text-xs">
+              <span class="w-2 h-2 bg-orange-300 rounded-full animate-pulse"></span>
+              <span class="text-white/70">חינמית · ללא דמי חבר · אפשר לצאת בכל רגע</span>
             </div>
           </div>
         </div>
@@ -910,20 +877,21 @@
       </div>
 
       <!-- Multi-step form -->
-      <div x-data="signupFlow()">
+      <div>
 
         <!-- Step indicator -->
-        <div class="flex items-center justify-center gap-3 text-xs mb-6" x-show="step < 3">
-          <span :class="step >= 1 ? 'text-orange-400 font-semibold' : 'text-white/40'">1. פרטי קשר</span>
+        <div class="flex items-center justify-center gap-3 text-xs mb-6" x-show="$store.modal.step < 3">
+          <span :class="$store.modal.step >= 1 ? 'text-orange-400 font-semibold' : 'text-white/40'">1. פרטי קשר</span>
           <svg class="w-3 h-3 text-white/30 rotate-180" fill="none" stroke="currentColor" stroke-width="2"
             viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7-7 7M21 12H3" />
           </svg>
-          <span :class="step >= 2 ? 'text-orange-400 font-semibold' : 'text-white/40'">2. העדפות</span>
+          <span :class="$store.modal.step >= 2 ? 'text-orange-400 font-semibold' : 'text-white/40'">2. העדפות</span>
         </div>
 
         <!-- STEP 1: contact -->
-        <form x-show="step === 1" @submit.prevent="submitStep1($event)" id="signup-form" name="signup" method="POST">
+        <form x-show="$store.modal.step === 1" @submit.prevent="$store.modal.submitStep1($event)" id="signup-form"
+          name="signup" method="POST">
           <input type="hidden" name="form-name" value="signup" />
           <p class="hidden"><label>אל תמלאו: <input name="bot-field" /></label></p>
 
@@ -936,12 +904,12 @@
               class="w-full bg-transparent text-white placeholder-white/40 px-5 py-3 outline-none text-base" />
           </div>
 
-          <button type="submit" :disabled="loading"
+          <button type="submit" :disabled="$store.modal.loading"
             class="mt-5 w-full bg-orange-500 hover:bg-orange-400 text-white font-bold px-7 py-4 rounded-xl transition shadow-glow disabled:opacity-60 flex items-center justify-center gap-2">
-            <span x-show="!loading">המשך</span>
-            <span x-show="loading" style="display:none">שולח...</span>
-            <svg x-show="!loading" class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5"
-              viewBox="0 0 24 24">
+            <span x-show="!$store.modal.loading">המשך</span>
+            <span x-show="$store.modal.loading" style="display:none">שולח...</span>
+            <svg x-show="!$store.modal.loading" class="w-5 h-5 rotate-180" fill="none" stroke="currentColor"
+              stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7-7 7M21 12H3" />
             </svg>
           </button>
@@ -949,17 +917,17 @@
         </form>
 
         <!-- STEP 2: preferences -->
-        <form x-show="step === 2" @submit.prevent="submitStep2($event)" style="display:none" id="signup-prefs-form"
-          name="signup-prefs" method="POST">
+        <form x-show="$store.modal.step === 2" @submit.prevent="$store.modal.submitStep2($event)" style="display:none"
+          id="signup-prefs-form" name="signup-prefs" method="POST">
           <input type="hidden" name="form-name" value="signup-prefs" />
-          <input type="hidden" name="email" :value="leadEmail" />
-          <input type="hidden" name="name" :value="leadName" />
-          <input type="hidden" name="phone" :value="leadPhone" />
+          <input type="hidden" name="email" :value="$store.modal.leadEmail" />
+          <input type="hidden" name="name" :value="$store.modal.leadName" />
+          <input type="hidden" name="phone" :value="$store.modal.leadPhone" />
           <p class="hidden"><label>אל תמלאו: <input name="bot-field" /></label></p>
 
           <p class="text-center text-white/70 text-sm mb-5">
-            תודה <span class="text-orange-400 font-semibold" x-text="leadName"></span>! עוד 3 שאלות קצרות כדי שנשלח לך
-            רק עסקאות שמתאימות.
+            תודה <span class="text-orange-400 font-semibold" x-text="$store.modal.leadName"></span>! עוד 3 שאלות קצרות
+            כדי שנשלח לך רק עסקאות שמתאימות.
           </p>
 
           <div class="bg-white/5 border border-white/10 rounded-2xl backdrop-blur p-6 space-y-7 text-right">
@@ -1089,12 +1057,12 @@
           </div>
 
           <div class="mt-5 flex flex-col sm:flex-row-reverse gap-3">
-            <button type="submit" :disabled="loading"
+            <button type="submit" :disabled="$store.modal.loading"
               class="flex-1 bg-orange-500 hover:bg-orange-400 text-white font-bold px-7 py-4 rounded-xl transition shadow-glow disabled:opacity-60">
-              <span x-show="!loading">סיום הרשמה</span>
-              <span x-show="loading" style="display:none">שולח...</span>
+              <span x-show="!$store.modal.loading">סיום הרשמה</span>
+              <span x-show="$store.modal.loading" style="display:none">שולח...</span>
             </button>
-            <button type="button" @click="step = 3"
+            <button type="button" @click="$store.modal.step = 3"
               class="bg-transparent border border-white/15 hover:border-white/30 text-white/70 hover:text-white font-semibold px-5 py-4 rounded-xl transition">
               אדלג בינתיים
             </button>
@@ -1102,7 +1070,7 @@
         </form>
 
         <!-- STEP 3: success -->
-        <div x-show="step === 3" style="display:none"
+        <div x-show="$store.modal.step === 3" style="display:none"
           class="bg-orange-500/10 border border-orange-500/30 rounded-2xl p-8 text-center">
           <div class="w-14 h-14 mx-auto rounded-full bg-orange-500 text-white flex items-center justify-center mb-4">
             <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
@@ -1239,11 +1207,17 @@
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    // Modal store — any element can read/control via $store.modal in Alpine,
-    // or via Alpine.store('modal') from plain JS.
+    // Modal + signup flow store — shared by both the hero's embedded step-1 form
+    // and the modal's step-1/2/3 forms, so a hero submission can hand off directly
+    // into the modal at step 2. Any element can read/control it via $store.modal.
     document.addEventListener('alpine:init', () => {
       Alpine.store('modal', {
         open: false,
+        step: 1,
+        loading: false,
+        leadName: '',
+        leadEmail: '',
+        leadPhone: '',
         show() {
           this.open = true;
           document.body.style.overflow = 'hidden';
@@ -1252,27 +1226,6 @@
           this.open = false;
           document.body.style.overflow = '';
         },
-      });
-    });
-
-    // Intercept every <a href="#signup"> so all existing CTAs open the modal
-    // instead of scroll-jumping. Falls back to default behavior if Alpine fails to load.
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest('a[href="#signup"]');
-      if (!a || !window.Alpine) return;
-      e.preventDefault();
-      Alpine.store('modal').show();
-    });
-
-    // Two-step Netlify Forms submission. Step 1 captures contact (so the lead
-    // is recorded even if step 2 is skipped); step 2 enriches with preferences.
-    function signupFlow() {
-      return {
-        step: 1,
-        loading: false,
-        leadName: '',
-        leadEmail: '',
-        leadPhone: '',
         /* Posts to the live Make intake webhook (scenario 9504473 → Fireberry משקיע 1008).
            Same payload contract as go.deal-nadlan.com; dedup-by-phone means step 2 enriches
            the record step 1 created. Throws on failure so the callers' alerts fire. */
@@ -1313,6 +1266,7 @@
               'field:email': this.leadEmail.trim(),
             });
             this.step = 2;
+            this.show(); /* whether submitted from the hero or an already-open modal, land on step 2 */
           } catch (err) {
             alert('השליחה נכשלה, נסו שוב בעוד רגע');
           } finally {
@@ -1349,8 +1303,17 @@
             this.loading = false;
           }
         },
-      };
-    }
+      });
+    });
+
+    // Intercept every <a href="#signup"> so all existing CTAs open the modal
+    // instead of scroll-jumping. Falls back to default behavior if Alpine fails to load.
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href="#signup"]');
+      if (!a || !window.Alpine) return;
+      e.preventDefault();
+      Alpine.store('modal').show();
+    });
   </script>
   <script type="text/javascript">
     (function (c, l, a, r, i, t, y) {
