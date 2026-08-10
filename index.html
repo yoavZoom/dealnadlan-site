@@ -1286,10 +1286,12 @@
               'field:phone': this.leadPhone.trim(),
               'field:email': this.leadEmail.trim(),
             });
-            /* TODO: replace with the real conversion label from Google Ads
-               (Goals → Conversions → your action → Tag setup), format AW-16848136689/XXXXXXXXXXXXXXXXX */
             if (window.gtag) {
-              gtag('event', 'conversion', { 'send_to': 'AW-16848136689/REPLACE_WITH_LABEL' });
+              gtag('event', 'conversion', {
+                'send_to': 'AW-16848136689/kpffCOqVtM8aEPHT6OE-',
+                'value': 1.0,
+                'currency': 'ILS'
+              });
             }
             this.step = 2;
             this.show(); /* whether submitted from the hero or an already-open modal, land on step 2 */
