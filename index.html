@@ -193,6 +193,15 @@
       font-feature-settings: "tnum";
     }
   </style>
+
+  <!-- Google Ads tag -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16848136689"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'AW-16848136689');
+  </script>
 </head>
 
 <body class="bg-white text-ink-900 font-heebo">
@@ -1277,6 +1286,11 @@
               'field:phone': this.leadPhone.trim(),
               'field:email': this.leadEmail.trim(),
             });
+            /* TODO: replace with the real conversion label from Google Ads
+               (Goals → Conversions → your action → Tag setup), format AW-16848136689/XXXXXXXXXXXXXXXXX */
+            if (window.gtag) {
+              gtag('event', 'conversion', { 'send_to': 'AW-16848136689/REPLACE_WITH_LABEL' });
+            }
             this.step = 2;
             this.show(); /* whether submitted from the hero or an already-open modal, land on step 2 */
           } catch (err) {
